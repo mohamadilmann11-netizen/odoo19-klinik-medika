@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Tampilan List Dokter -->
+    <record id="view_klinik_dokter_list" model="ir.ui.view">
+        <field name="name">klinik.dokter.list</field>
+        <field name="model">klinik.dokter</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="spesialisasi"/>
+                <field name="no_hp"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Tampilan Form Dokter -->
+    <record id="view_klinik_dokter_form" model="ir.ui.view">
+        <field name="name">klinik.dokter.form</field>
+        <field name="model">klinik.dokter</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="spesialisasi"/>
+                        <field name="no_hp"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action Window -->
+    <record id="action_klinik_dokter" model="ir.actions.act_window">
+        <field name="name">Data Dokter</field>
+        <field name="res_model">klinik.dokter</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Menu Item (Muncul di bawah kategori Manajemen) -->
+    <menuitem id="menu_klinik_dokter" name="Dokter" parent="menu_klinik_pasien_kategori" action="action_klinik_dokter" sequence="20"/>
+</odoo>

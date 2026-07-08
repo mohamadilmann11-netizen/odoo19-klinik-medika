@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_klinik_pasien,access.klinik.pasien,model_klinik_pasien,base.group_user,1,1,1,1
+access_klinik_dokter,access.klinik.dokter,model_klinik_dokter,base.group_user,1,1,1,1

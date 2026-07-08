@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- 1. Desain Tampilan List (Tabel) -->
+    <record id="view_klinik_pasien_list" model="ir.ui.view">
+        <field name="name">klinik.pasien.list</field>
+        <field name="model">klinik.pasien</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="no_hp"/>
+                <field name="gender"/>
+                <field name="ref"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- 2. Desain Tampilan Form (Isian) -->
+    <record id="view_klinik_pasien_form" model="ir.ui.view">
+        <field name="name">klinik.pasien.form</field>
+        <field name="model">klinik.pasien</field>
+        <field name="arch" type="xml">
+            <form>
+                <!-- HEADER UNTUK STATUS BAR & TOMBOL -->
+                <header>
+                    <button name="action_periksa" string="Mulai Periksa" type="object" class="oe_highlight" invisible="state != 'draft'"/>
+                    <button name="action_selesai" string="Selesai" type="object" class="oe_highlight" invisible="state != 'periksa'"/>
+                    <button name="action_batal" string="Batal" type="object" invisible="state in ('selesai', 'batal')"/>
+                    
+                    <field name="state" widget="statusbar" statusbar_visible="draft,periksa,selesai"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="ref"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <!-- Kolom Kiri -->
+                        <group>
+                            <field name="name"/>
+                            <field name="tanggal_lahir"/>
+                            <field name="usia"/>
+                            <field name="dokter_id"/>
+                        </group>
+                        <!-- Kolom Kanan -->
+                        <group>
+                            <field name="no_hp"/>
+                            <field name="gender"/>
+                            <field name="alamat"/>
+                        </group>
+                    </group>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <!-- 3. Action Window -->
+    <record id="action_klinik_pasien" model="ir.actions.act_window">
+        <field name="name">Data Pasien</field>
+        <field name="res_model">klinik.pasien</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- 4. Menu Navigasi -->
+    <menuitem id="menu_klinik_root" name="Klinik Medika" sequence="10"/>
+    <menuitem id="menu_klinik_pasien_kategori" name="Manajemen" parent="menu_klinik_root" sequence="10"/>
+    <menuitem id="menu_klinik_pasien" name="Pasien" parent="menu_klinik_pasien_kategori" action="action_klinik_pasien" sequence="10"/>
+</odoo>
